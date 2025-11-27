@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Appointment Form</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #appointment-form {
+      padding: 60px 20px;
+    }
+
+    .form-container {
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 800px;
+      border: 1px solid #0000001f;
+      background: linear-gradient(140deg, #ffffff 70%, #ffb6d04d 100%);
+      backdrop-filter: blur(1.5);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      border: 1px solid #20202034;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: #4a6cf7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: #3756d8;
+    }
+
+    .success-msg {
+      text-align: center;
+      color: rgb(36, 0, 41);
+      font-weight: bold;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!--Navbar-->
+  <section class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" width="150px" alt="">
+    </div>
+    <div class="nav">
+      <a href="index.html">
+        <li >Home</li>
+      </a>
+      <a href="index.html#about-link">
+        <li>About</li>
+      </a>
+      <a href="#services-link">
+        <li>Services</li>
+      </a>
+    </div>
+    <div class="cta">
+      <div id="cta-button">Contact Us <div>→</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment-form">
+    <div class="form-container">
+      <h2>Appointment Form</h2>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="age" required>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="form-group">
+          <label>Doctor</label>
+          <select id="doctor" required>
+            <option value="">Select doctor</option>
+            <option>Dr. Sharma (Cardiologist)</option>
+            <option>Dr. Mehta (Neurologist)</option>
+            <option>Dr. Kapoor (Orthopedic)</option>
+            <option>Dr. Rani (Dermatologist)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Symptoms</label>
+          <textarea id="symptoms" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Book Appointment</button>
+      </form>
+      <p class="success-msg" id="successMsg">Appointment booked successfully! We will contact you soon.</p>
+    </div>
+  </section>
+
+  <section class="footer">
+    <div class="footer-details">
+      <h1>Let's Contact with us</h1>
+      <div id="gradient-button" style="margin-top: 0 !important;">Contact us<div>→</div>
+      </div>
+    </div>
+  </section>
+  <p style="text-align: center;
+    color: #878787;
+    font-size: 14px">Developed by Vedansh Derashri</p>
+
+  <script>
+    document.getElementById("appointmentForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let appointment = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        gender: document.getElementById("gender").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        doctor: document.getElementById("doctor").value,
+        symptoms: document.getElementById("symptoms").value
+      };
+
+      let data = JSON.parse(localStorage.getItem("appointments")) || [];
+      data.push(appointment);
+      localStorage.setItem("appointments", JSON.stringify(data));
+
+      document.getElementById("appointmentForm").reset();
+      document.getElementById("successMsg").style.display = "block";
+    });
+  </script>
+</body>
+<script src="https://kit.fontawesome.com/5937d5fd2f.js" crossorigin="anonymous"></script>
+
+</html>

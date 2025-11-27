@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Appointments</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .database {
+      margin: auto;
+      padding: 30px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    #search,
+    .btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #0000002b;
+      color: #3b3b3b;
+      outline: none;
+      background: #ffffff59;
+    }
+
+    #search:hover,
+    .btn:hover {
+      opacity: 0.5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      overflow: hidden;
+      border: 1px solid #bfbfbf;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-size: 14px;
+      border: 1px solid #bfbfbf;
+    }
+
+    th {
+      background: #8000ff;
+      color: #ffffff;
+      border: 1px solid #bfbfbf;
+    }
+
+    tr:hover {
+      background: #f9faff;
+    }
+
+    .delete-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<script>
+  if (localStorage.getItem("isAdmin") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<body>
+  <!--Navbar-->
+  <section class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" width="150px" alt="">
+    </div>
+    <div class="nav">
+      <p style="font-weight: bold;">Admin Panel</p>
+    </div>
+  </section>
+
+  <section class="database">
+    <div class="search-box">
+      <button class="btn btn-success" onclick="exportToExcel()"><i class="fa-solid fa-file-export"></i></button>
+      <button class="btn btn-danger" onclick="clearAll()"><i class="fa-solid fa-eraser"></i></button>
+      <input type="text" id="search" placeholder="Search" onkeyup="searchTable()">
+       <button onclick="logout()" id="gradient-button" style="margin: 0;">Logout</button>
+    </div>
+
+    <table id="appointmentsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Doctor</th>
+          <th>Symptoms</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    let data = JSON.parse(localStorage.getItem("appointments")) || [];
+    let tbody = document.querySelector("#appointmentsTable tbody");
+
+    function renderTable() {
+      tbody.innerHTML = "";
+      if (data.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='10'>No Appointments Found</td></tr>";
+        return;
+      }
+      data.forEach((app, index) => {
+        let row = `<tr>
+          <td>${app.name}</td>
+          <td>${app.age}</td>
+          <td>${app.gender}</td>
+          <td>${app.phone}</td>
+          <td>${app.email}</td>
+          <td>${app.date}</td>
+          <td>${app.time}</td>
+          <td>${app.doctor}</td>
+          <td>${app.symptoms}</td>
+          <td><button class="delete-btn" onclick="deleteAppointment(${index})">Delete</button></td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function deleteAppointment(index) {
+      if (confirm("Are you sure you want to delete this appointment?")) {
+        data.splice(index, 1);
+        localStorage.setItem("appointments", JSON.stringify(data));
+        renderTable();
+      }
+    }
+
+    function clearAll() {
+      if (confirm("⚠️ This will remove ALL appointments! Continue?")) {
+        data = [];
+        localStorage.setItem("appointments", JSON.stringify(data));
+        renderTable();
+      }
+    }
+
+    function exportToExcel() {
+      if (data.length === 0) {
+        alert("No data to export!");
+        return;
+      }
+      let ws = XLSX.utils.json_to_sheet(data);
+      let wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Appointments");
+      XLSX.writeFile(wb, "appointments.xlsx");
+    }
+
+    function searchTable() {
+      let filter = document.getElementById("search").value.toLowerCase();
+      let rows = tbody.getElementsByTagName("tr");
+      for (let i = 0; i < rows.length; i++) {
+        let cells = rows[i].getElementsByTagName("td");
+        let match = false;
+        for (let j = 0; j < cells.length - 1; j++) {
+          if (cells[j].innerText.toLowerCase().includes(filter)) {
+            match = true;
+            break;
+          }
+        }
+        rows[i].style.display = match ? "" : "none";
+      }
+    }
+    renderTable();
+  </script>
+
+
+  <script>
+    function logout() {
+      localStorage.removeItem("isAdmin");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+<script src="https://kit.fontawesome.com/5937d5fd2f.js" crossorigin="anonymous"></script>
+
+</html>

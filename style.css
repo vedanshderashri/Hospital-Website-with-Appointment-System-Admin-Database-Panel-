@@ -1,0 +1,616 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding: 0;
+    margin: auto;
+    font-family: 'poppins', sans-serif;
+    background: #fffdfe;
+    /* overflow-x: hidden; */
+    width: 100%;
+}
+a{
+    list-style: none;
+    text-decoration: none;
+    color: #000;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f3f3f3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff6d;
+    backdrop-filter: blur(20px);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav li {
+    list-style: none;
+    margin: 0 20px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: .1s linear all;
+    padding: 3px;
+}
+
+#active {
+    font-weight: bold;
+    border-bottom: 3px solid #000;
+}
+
+.nav li:hover {
+    font-weight: bold;
+    border-bottom: 3px solid #000;
+}
+
+.cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.cta a {
+    margin-right: 40px;
+    text-decoration: none;
+    color: #000;
+    font-size: 12px;
+}
+
+#cta-button {
+    padding: 5px 10px;
+    border-radius: 30px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#cta-button div {
+    width: 30px;
+    height: 30px;
+    border-radius: 30px;
+    background: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: auto;
+    background: linear-gradient(140deg, #ffffff 70%, #ffb6cf 100%);
+}
+
+.hero h1 {
+    font-size: 70px;
+    width: 70%;
+    font-weight: 500;
+    color: #0c001a;
+    line-height: 70px;
+    /* margin-top: 180px; */
+}
+
+.hero p {
+    width: 40%;
+    margin-top: -20px;
+    color: #4b4b4b;
+}
+
+#gradient-button {
+    background: linear-gradient(308deg, #5856FF 10%, #C791ED);
+    padding: 10px 20px;
+    margin-top: 20px;
+    border-radius: 30px;
+    border: 1px solid #03005733;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    transition: .3s linear;
+    cursor: pointer;
+}
+
+#gradient-button:hover {
+    opacity: 0.5;
+}
+
+#gradient-button div {
+    border: 1px solid #fff;
+    width: 20px;
+    height: 20px;
+    padding: 5px;
+
+    transition: .3s linear;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-left: 10px;
+
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#gradient-button:hover div {
+    transform: translateX(5px);
+    background: #fff;
+    color: #5856FF;
+}
+
+.slider {
+    margin-top: 30px;
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+    cursor: grab;
+
+    overflow: clip;
+    overflow-x: scroll;
+    scrollbar-width: none;
+
+    width: 95%;
+}
+
+.slider img {
+    border-radius: 30px;
+    border: 15px solid #fff;
+}
+
+.provider {
+    background: #F6F5FA;
+}
+
+.top-provider-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.p-text-area {
+    width: 500px;
+}
+
+.p-text-area h1 {
+    font-size: 55px;
+    font-weight: 500;
+}
+
+.goal {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+
+    background: linear-gradient(28deg, #f6f5fa, #eee9ff);
+    margin: 50px;
+    padding: 20px;
+    border-radius: 40px;
+}
+
+.goal-text-area {
+    width: 600px;
+}
+
+.goal-text-area h1 {
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 50px;
+}
+
+.goal-text-area p {
+    color: #4b4b4b;
+}
+
+.goal-text-area ul {
+    line-height: 50px;
+}
+
+.goal-points {
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    flex-wrap: wrap;
+}
+
+.goal-points ul li {
+    list-style: none;
+}
+
+.goal-points i {
+    background-image: linear-gradient(308deg, #5856FF 10%, #C791ED);
+    background-clip: text;
+    color: transparent;
+    margin-right: 10px;
+}
+
+.experts {
+    background: #F6F5FA;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.exp-text-area {
+    margin-top: 50px;
+    text-align: center;
+    line-height: 3cqb;
+}
+
+.exp-text-area h1 {
+    font-size: 50px;
+    font-weight: 450;
+}
+
+.exp-text-area p {
+    color: #4b4b4b;
+}
+
+.team-cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin: 50px;
+}
+
+.card {
+    background: #fff;
+    padding: 10px;
+    width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: 0.2s linear all;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.doc-img {
+    /* background: #f6f5fa; */
+    width: 100%;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s linear all;
+}
+
+.doc-details {
+    background: #fff;
+    width: 90%;
+    border-radius: 20px;
+    z-index: 200;
+    padding: 10px;
+    text-align: center;
+    line-height: 2cqb;
+}
+
+.card:hover {
+    background: linear-gradient(308deg, #5856FF 10%, #C791ED);
+}
+
+.card:hover .doc-img {
+    background: transparent;
+    transform: scale(1.4);
+}
+
+.doc-details h3 {
+    font-weight: 400;
+}
+
+.doc-details p {
+    font-weight: 300;
+    color: #4b4b4b;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social i {
+    padding: 10px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 1px solid #0000002f;
+    border-radius: 50%;
+    margin: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: .1s linear all;
+}
+
+
+.social i:hover {
+    background: #000;
+    color: #f3f3f3;
+}
+
+.visions {
+    background: #fff;
+}
+
+.keys {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* padding: 40px; */
+    margin: 50px;
+}
+
+.keys>.key-v {
+    flex: 1 1 calc(20% - 10px);
+    box-sizing: border-box;
+}
+
+.key-v {
+    background: #F6F5FA;
+    margin: 20px;
+    padding: 20px;
+    height: 220px;
+    border-radius: 30px;
+    transition: linear all .2s;
+    border: 0;
+    cursor: pointer;
+}
+
+.key-v:hover {
+    background: linear-gradient(308deg, #fcfcfc53 10%, #f6ff0029);
+    border: 1px solid rgba(255, 255, 0, 0.171);
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.top-header p {
+    color: #7d7d7d;
+}
+
+.top-header button {
+    width: 50px;
+    height: 50px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    font-size: 16px;
+    color: #7d7d7d;
+    transition: 0.3s linear;
+}
+.key-v:hover .top-header button{
+    background: rgba(255, 255, 0, 0.438);
+    color: #443d00;
+}
+
+.point h3 {
+    font-weight: 500;
+}
+
+.point p {
+    font-size: 14px;
+    color: #4b4b4b;
+}
+
+.schedule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.schedule-appointment {
+    background: url("images/blue-bg.png");
+    background-size: cover;
+    margin: 50px;
+    border-radius: 30px;
+    width: 100%;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.schedule-appointment h1 {
+    width: 60%;
+    text-align: center;
+    font-weight: 500;
+    font-size: 40px;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #141414;
+    margin: 0 50px 50px 50px;
+    border-radius: 30px;
+    width: 100%;
+    padding: 40px 60px;
+    color: #fff;
+    text-align: center;
+}
+.hero h1 span{
+    color: transparent;
+    background: linear-gradient(308deg, #5856FF 10%, #C791ED);
+    background-clip: text;
+}
+.doctor-image img {
+    width: 600px;
+}
+
+@media screen and (max-width: 1000px) {
+    .nav {
+        display: none;
+    }
+
+    .slider {
+        width: 95%;
+    }
+
+    .slider img {
+        width: 80%;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .doctor-image img {
+        width: 100%;
+    }
+
+    .top-provider-section div img {
+        width: 100%;
+    }
+
+    .goal-text-area p {
+        font-size: 24px;
+        text-align: left;
+    }
+
+    .goal {
+        margin: 20px;
+    }
+
+    .goal-points {
+        font-size: 22px;
+    }
+
+    .exp-text-area {
+        line-height: normal;
+    }
+
+    .exp-text-area p {
+        font-size: 22px;
+    }
+
+    .team-cards {
+        margin: 0;
+    }
+
+    .card {
+        width: 95%;
+    }
+
+    .keys {
+        margin: 0;
+
+    }
+
+    .key-v {
+        width: 100%;
+        height: 100%;
+    }
+
+    .keys>.key-v {
+        flex: 1 1 calc(100% - 10px);
+        box-sizing: border-box;
+    }
+    .visions{
+        padding: 10px;
+    }
+    .schedule-appointment{
+        padding: 10px;
+        margin: 10px;
+        padding: 30px 0 30px 0;
+    }
+    .footer-details{
+        margin: 10px;
+        flex-wrap: wrap;
+    }
+    .schedule-appointment h1{
+        width: 90%;
+    }
+    .hero{
+        text-align: left;
+        width: 90%;
+        margin: auto;
+        padding: 20px;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    .hero h1{
+        width: 100%;
+        font-weight: 800;
+    }
+    .hero p{
+        width: 100%;
+        font-size: 24px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .hero h1{
+        font-size: 60px;
+    }
+    .hero p {
+        font-size: 20px;
+        width: 90%;
+    }
+    .experts {
+        padding: 20px;
+    }
+    .point h3{
+        font-size: 30px;
+    }
+    .point p{
+        font-size: 24px;
+    }
+    .doc-details h3{
+        font-size: 30px;
+    }
+    .doc-details p{
+        font-size: 24px;
+    }
+    #get_started{
+        display: none;
+    }
+}

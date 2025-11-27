@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: url('images/p-2.jpg');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+        }
+        #login-heading{
+            background: linear-gradient(308deg, #5856FF 10%, #C791ED);
+            color: transparent;
+            background-clip: text;
+        }
+        .login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-radius: 30px;
+            height: 500px;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.733);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #d8d8d8;
+            width: 300px;
+            margin: auto;
+            backdrop-filter: blur(2px);
+        }
+        .login-box:hover{
+            box-shadow: 0 0 30px #00000046;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #20202034;
+            border-radius: 10px;
+            box-sizing: border-box;
+            margin: 10px 0;
+            outline: none;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: #000000;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="login">
+        <div class="login-box">
+            <h2 id="login-heading">Admin Login</h2>
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button onclick="login()" id="gradient-button" style="width: 100%;">Login</button>
+            <p class="error" id="errorMsg"></p>
+        </div>
+    </section>
+
+
+    <script>
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Fixed admin credentials
+            const adminUser = "admin";
+            const adminPass = "admin";
+
+            if (username === adminUser && password === adminPass) {
+                localStorage.setItem("isAdmin", "true"); // Save login status
+                window.location.href = "admin.html"; // Redirect to dashboard
+            } else {
+                document.getElementById("errorMsg").innerText = "Invalid credentials!";
+            }
+        }
+    </script>
+</body>
+
+</html>
